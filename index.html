@@ -28,7 +28,7 @@
   .site-head .topbar { height: 4rem; }
 
   /* ---------- hero ---------- */
-  .hero { min-height: calc(100vh - 4rem); min-height: calc(100svh - 4rem); display: flex; flex-direction: column; justify-content: center; padding: 6rem 2.3rem 5.5rem; }
+  .hero { min-height: calc(100vh - 4rem); min-height: calc(100svh - 4rem); display: flex; flex-direction: column; justify-content: center; padding: 3.6rem 2.3rem 5.5rem; }
   .kicker { font-size: 1.2rem; color: var(--ink-2); letter-spacing: -0.01em; }
   .kicker b { color: var(--ink); font-weight: 560; }
   .hero h1 { margin-top: 1.4rem; font-weight: 300; font-size: 5.5rem; line-height: 1; letter-spacing: -0.05em; }
@@ -39,6 +39,33 @@
   @keyframes sweep { from { background-size: 0% 100%; } }
   .ctas { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2.6rem; }
   .btn-lg { height: 3.3rem; padding: 0 1.5rem; font-size: 1.15rem; }
+
+  /* ---------- Instagram + free guide (top of hero) ---------- */
+  .promo { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1rem; margin-bottom: 2.8rem; }
+  .ig { display: inline-flex; align-items: center; gap: 0.75rem; height: 3.6rem; padding: 0 1.3rem 0 0.55rem; border: 1px solid var(--hair); border-radius: var(--pill); font-weight: 500; font-size: 1.05rem; letter-spacing: -0.01em; color: var(--ink); transition: border-color 0.2s, transform 0.2s var(--ease); }
+  .ig:hover { border-color: var(--ink); transform: translateY(-1px); }
+  .ig__tile { width: 2.5rem; height: 2.5rem; border-radius: 0.75rem; display: grid; place-items: center; color: #fff; background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%); }
+  .ig__tile svg { width: 1.45rem; height: 1.45rem; }
+  .ig__sub { display: block; font-family: var(--mono); font-size: 0.7rem; font-weight: 400; color: var(--muted); letter-spacing: 0; margin-top: 0.1rem; }
+  .guide-card { display: inline-flex; align-items: center; gap: 1.1rem; padding: 0.6rem 1.5rem 0.6rem 0.6rem; border-radius: 1.1rem; background: var(--paper-2); color: var(--ink); transition: background 0.2s, transform 0.2s var(--ease); }
+  .guide-card:hover { background: #e4dccd; transform: translateY(-1px); }
+  .guide-card__cover { flex: none; width: 4.6rem; height: auto; border-radius: 0.3rem; box-shadow: 0 0.15rem 0.4rem rgba(20,20,20,0.12), 0 0.8rem 1.6rem -0.6rem rgba(20,20,20,0.35); transform: rotate(-3deg); transition: transform 0.35s var(--ease); }
+  .guide-card:hover .guide-card__cover { transform: rotate(0deg) scale(1.06); }
+  .guide-card__txt { display: flex; flex-direction: column; gap: 0.25rem; }
+  .guide-card__k { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: #a8321a; }
+  .guide-card__t { font-weight: 500; font-size: 1.2rem; letter-spacing: -0.02em; line-height: 1.15; }
+  .guide-card__t .arr { display: inline-block; transition: transform 0.2s var(--ease); }
+  .guide-card:hover .guide-card__t .arr { transform: translateX(0.2rem); }
+  .guide-card__s { font-size: 0.92rem; color: var(--ink-2); }
+
+  /* guide viewer: the shared side drawer, holding the PDF's pages */
+  .cs--guide .cs__bar { padding: 0 1.2rem 0 2.25rem; }
+  .guide-actions { display: flex; align-items: center; gap: 0.5rem; }
+  .guide-actions .btn { height: 2.2rem; padding: 0 1rem; font-size: 0.82rem; }
+  .cs--guide .cs__scroll { background: var(--paper-2); }
+  .guide-pages { display: flex; flex-direction: column; align-items: center; gap: 1.4rem; padding: 2rem 1.5rem 3rem; }
+  .guide-pages img { display: block; width: 100%; max-width: 46rem; height: auto; border-radius: 0.35rem; background: #fcfbf8; box-shadow: 0 0.1rem 0.3rem rgba(20,20,20,0.08), 0 1rem 2rem -1.2rem rgba(20,20,20,0.3); }
+  .guide-end { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; padding: 1rem 0 0; }
 
   /* ---------- proof ---------- */
   .proof { padding-bottom: 8rem; }
@@ -127,6 +154,7 @@
   .hero > :nth-child(3) { animation-delay: 0.16s; }
   .hero > :nth-child(4) { animation-delay: 0.24s; }
   .hero > :nth-child(5) { animation-delay: 0.32s; }
+  .hero > :nth-child(6) { animation-delay: 0.4s; }
 
   @media (max-width: 1100px) {
     .acc-grid { grid-template-columns: 20rem minmax(0, 1fr); column-gap: 4rem; }
@@ -140,7 +168,16 @@
     .site-head .topbar__end { gap: 0.4rem; }
     .site-head .btn--ink .arr { display: none; }
     .site-head .brand { font-size: 1rem; }
-    .hero { min-height: 0; padding-top: 7rem; padding-bottom: 4rem; }
+    .hero { min-height: 0; padding-top: 1.6rem; padding-bottom: 4rem; }
+    .promo { flex-direction: column; align-items: stretch; gap: 0.7rem; margin-bottom: 3.4rem; }
+    .ig { align-self: flex-start; height: 3.3rem; font-size: 1rem; }
+    .guide-card { padding: 0.65rem 1rem 0.65rem 0.65rem; gap: 1rem; }
+    .guide-card__cover { width: 4.2rem; }
+    .guide-card__t { font-size: 1.1rem; }
+    .guide-card__s { font-size: 0.86rem; }
+    .cs--guide .cs__bar { padding: 0 0.8rem 0 1.1rem; }
+    .cs--guide .cs__bar .eyebrow .t-long, .cs--guide .cs__close kbd { display: none; }
+    .guide-pages { gap: 0.9rem; padding: 1rem 0.7rem 2.4rem; }
     .hero h1 { font-size: 2.7rem; }
     .thesis { margin-top: 2.4rem; font-size: 1.45rem; }
     .moat { display: inline; margin-left: 0; font-size: 3.6rem; line-height: 1.08; padding: 0.02em 0.1em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
@@ -202,6 +239,20 @@
 
 <main>
   <section class="hero w" aria-labelledby="hero-h">
+    <div class="promo">
+      <a class="ig" href="https://www.instagram.com/xanderbartlettt/" target="_blank" rel="noopener">
+        <span class="ig__tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"/></svg></span>
+        <span>@xanderbartlettt<span class="ig__sub">Instagram</span></span>
+      </a>
+      <a class="guide-card" href="assets/guide/xanders-gtm-guide.pdf" data-open="guide">
+        <img class="guide-card__cover" src="assets/guide/cover.webp" width="480" height="600" alt="Cover of Xander's GTM Guide">
+        <span class="guide-card__txt">
+          <span class="guide-card__k">Free guide &middot; 25 pages</span>
+          <span class="guide-card__t">Click to open my free GTM guide <span class="arr" aria-hidden="true">&rarr;</span></span>
+          <span class="guide-card__s">How I build GTM engineering systems</span>
+        </span>
+      </a>
+    </div>
     <p class="kicker"><b>Xander Bartlett.</b> Product and growth.</p>
     <h1 id="hero-h">I build and grow great products.</h1>
     <p class="thesis">The best products connect seamlessly with marketing to maximize distribution. And</p>
@@ -313,6 +364,49 @@
     </div>
   </section>
 </main>
+
+<dialog class="cs cs--guide" id="cs-guide" aria-labelledby="cs-guide-t">
+  <div class="cs__bar">
+    <span class="eyebrow" id="cs-guide-t"><span class="num">Free guide</span><span class="t-long"><span class="dash"></span>Xander&rsquo;s GTM Guide</span></span>
+    <div class="guide-actions">
+      <a class="btn btn--ink" href="assets/guide/xanders-gtm-guide.pdf" download="Xanders-GTM-Guide.pdf">Download PDF</a>
+      <button class="cs__close" type="button" data-close>Close <kbd>Esc</kbd><span class="x" aria-hidden="true">&times;</span></button>
+    </div>
+  </div>
+  <div class="cs__scroll" tabindex="-1" autofocus>
+    <div class="guide-pages">
+      <img src="assets/guide/pages/01.webp" width="1238" height="1548" alt="Cover: Xander's GTM Guide. How I build GTM engineering systems. Diagnose, value, find, reach, manage.">
+      <img src="assets/guide/pages/02.webp" width="1238" height="1548" alt="Page 2 of 25" loading="lazy" decoding="async">
+      <img src="assets/guide/pages/03.webp" width="1238" height="1548" alt="Page 3 of 25" loading="lazy" decoding="async">
+      <img src="assets/guide/pages/04.webp" width="1238" height="1548" alt="Page 4 of 25" loading="lazy" decoding="async">
+      <img src="assets/guide/pages/05.webp" width="1238" height="1548" alt="Page 5 of 25" loading="lazy" decoding="async">
+      <img src="assets/guide/pages/06.webp" width="1238" height="1548" alt="Page 6 of 25" loading="lazy" decoding="async">
+      <img src="assets/guide/pages/07.webp" width="1238" height="1548" alt="Page 7 of 25" loading="lazy" decoding="async">
+      <img src="assets/guide/pages/08.webp" width="1238" height="1548" alt="Page 8 of 25" loading="lazy" decoding="async">
+      <img src="assets/guide/pages/09.webp" width="1238" height="1548" alt="Page 9 of 25" loading="lazy" decoding="async">
+      <img src="assets/guide/pages/10.webp" width="1238" height="1548" alt="Page 10 of 25" loading="lazy" decoding="async">
+      <img src="assets/guide/pages/11.webp" width="1238" height="1548" alt="Page 11 of 25" loading="lazy" decoding="async">
+      <img src="assets/guide/pages/12.webp" width="1238" height="1548" alt="Page 12 of 25" loading="lazy" decoding="async">
+      <img src="assets/guide/pages/13.webp" width="1238" height="1548" alt="Page 13 of 25" loading="lazy" decoding="async">
+      <img src="assets/guide/pages/14.webp" width="1238" height="1548" alt="Page 14 of 25" loading="lazy" decoding="async">
+      <img src="assets/guide/pages/15.webp" width="1238" height="1548" alt="Page 15 of 25" loading="lazy" decoding="async">
+      <img src="assets/guide/pages/16.webp" width="1238" height="1548" alt="Page 16 of 25" loading="lazy" decoding="async">
+      <img src="assets/guide/pages/17.webp" width="1238" height="1548" alt="Page 17 of 25" loading="lazy" decoding="async">
+      <img src="assets/guide/pages/18.webp" width="1238" height="1548" alt="Page 18 of 25" loading="lazy" decoding="async">
+      <img src="assets/guide/pages/19.webp" width="1238" height="1548" alt="Page 19 of 25" loading="lazy" decoding="async">
+      <img src="assets/guide/pages/20.webp" width="1238" height="1548" alt="Page 20 of 25" loading="lazy" decoding="async">
+      <img src="assets/guide/pages/21.webp" width="1238" height="1548" alt="Page 21 of 25" loading="lazy" decoding="async">
+      <img src="assets/guide/pages/22.webp" width="1238" height="1548" alt="Page 22 of 25" loading="lazy" decoding="async">
+      <img src="assets/guide/pages/23.webp" width="1238" height="1548" alt="Page 23 of 25" loading="lazy" decoding="async">
+      <img src="assets/guide/pages/24.webp" width="1238" height="1548" alt="Page 24 of 25" loading="lazy" decoding="async">
+      <img src="assets/guide/pages/25.webp" width="1238" height="1548" alt="Page 25 of 25" loading="lazy" decoding="async">
+      <div class="guide-end">
+        <a class="btn btn--ink btn-lg" href="assets/guide/xanders-gtm-guide.pdf" download="Xanders-GTM-Guide.pdf">Download the PDF</a>
+        <a class="btn btn--cal btn-lg" href="https://cal.com/xander-bartlett-jmdq0e/30min" target="_blank" rel="noopener">Book a call <span class="arr" aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+  </div>
+</dialog>
 
 <script>
 (function () {
