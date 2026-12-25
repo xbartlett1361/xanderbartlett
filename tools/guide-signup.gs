@@ -7,6 +7,7 @@
  * goes in index.html as the guide form's data-endpoint.
  *
  * Each signup appends: Timestamp | Email | Source | Referrer | Page
+ * (the header row is added automatically if the sheet is empty, so any blank sheet works)
  */
 function doPost(e) {
   var p = (e && e.parameter) || {};
@@ -21,6 +22,7 @@ function doPost(e) {
   lock.waitLock(10000);
   try {
     var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+    if (sheet.getLastRow() === 0) sheet.appendRow(['Timestamp', 'Email', 'Source', 'Referrer', 'Page']);
     sheet.appendRow([new Date(), clean_(email), clean_(p.source), clean_(p.referrer), clean_(p.page)]);
   } finally {
     lock.releaseLock();
