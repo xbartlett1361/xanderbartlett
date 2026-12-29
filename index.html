@@ -40,13 +40,13 @@
   .ctas { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2.6rem; }
   .btn-lg { height: 3.3rem; padding: 0 1.5rem; font-size: 1.15rem; }
 
-  /* ---------- Instagram + free guide (top of hero) ---------- */
+  /* ---------- Persona audit link + free guide (top of hero) ---------- */
   .promo { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1rem; margin-bottom: 2.8rem; }
-  .ig { display: inline-flex; align-items: center; gap: 0.75rem; height: 3.6rem; padding: 0 1.3rem 0 0.55rem; border: 1px solid var(--hair); border-radius: var(--pill); font-weight: 500; font-size: 1.05rem; letter-spacing: -0.01em; color: var(--ink); transition: border-color 0.2s, transform 0.2s var(--ease); }
-  .ig:hover { border-color: var(--ink); transform: translateY(-1px); }
-  .ig__tile { width: 2.5rem; height: 2.5rem; border-radius: 0.75rem; display: grid; place-items: center; color: #fff; background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%); }
-  .ig__tile svg { width: 1.45rem; height: 1.45rem; }
-  .ig__sub { display: block; font-family: var(--mono); font-size: 0.7rem; font-weight: 400; color: var(--muted); letter-spacing: 0; margin-top: 0.1rem; }
+  .xlink { display: inline-flex; align-items: center; gap: 0.75rem; height: 3.6rem; padding: 0 1.3rem 0 0.55rem; border: 1px solid var(--hair); border-radius: var(--pill); font-weight: 500; font-size: 1.05rem; letter-spacing: -0.01em; color: var(--ink); transition: border-color 0.2s, transform 0.2s var(--ease); }
+  .xlink:hover { border-color: var(--ink); transform: translateY(-1px); }
+  .xlink__tile { width: 2.5rem; height: 2.5rem; border-radius: 0.75rem; display: grid; place-items: center; color: var(--paper); background: var(--ink); }
+  .xlink__tile svg { width: 1.45rem; height: 1.45rem; }
+  .xlink__sub { display: block; font-family: var(--mono); font-size: 0.7rem; font-weight: 400; color: var(--muted); letter-spacing: 0; margin-top: 0.1rem; }
   .guide-card { display: inline-flex; align-items: center; gap: 1.1rem; padding: 0.6rem 1.5rem 0.6rem 0.6rem; border-radius: 1.1rem; background: var(--paper-2); color: var(--ink); transition: background 0.2s, transform 0.2s var(--ease); }
   .guide-card:hover { background: #e4dccd; transform: translateY(-1px); }
   .guide-card__cover { flex: none; width: 4.6rem; height: auto; border-radius: 0.3rem; box-shadow: 0 0.15rem 0.4rem rgba(20,20,20,0.12), 0 0.8rem 1.6rem -0.6rem rgba(20,20,20,0.35); transform: rotate(-3deg); transition: transform 0.35s var(--ease); }
@@ -185,7 +185,7 @@
     .site-head .brand { font-size: 1rem; }
     .hero { min-height: 0; padding-top: 1.6rem; padding-bottom: 4rem; }
     .promo { flex-direction: column; align-items: stretch; gap: 0.7rem; margin-bottom: 3.4rem; }
-    .ig { align-self: flex-start; height: 3.3rem; font-size: 1rem; }
+    .xlink { align-self: flex-start; height: 3.3rem; font-size: 1rem; }
     .guide-card { padding: 0.65rem 1rem 0.65rem 0.65rem; gap: 1rem; }
     .guide-card__cover { width: 4.2rem; }
     .guide-card__t { font-size: 1.1rem; }
@@ -260,9 +260,9 @@
 <main>
   <section class="hero w" aria-labelledby="hero-h">
     <div class="promo">
-      <a class="ig" href="https://www.instagram.com/xanderbartlettt/" target="_blank" rel="noopener">
-        <span class="ig__tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"/></svg></span>
-        <span>@xanderbartlettt<span class="ig__sub">Instagram</span></span>
+      <a class="xlink" href="https://personaforwork.com" target="_blank" rel="noopener">
+        <span class="xlink__tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4 20 20"/><path d="m7.8 10.6 1.9 1.9 3.6-3.7"/></svg></span>
+        <span>Audit your AI <span class="arr" aria-hidden="true">&rarr;</span><span class="xlink__sub">personaforwork.com</span></span>
       </a>
       <a class="guide-card" href="#guide" data-open="guide">
         <img class="guide-card__cover" src="assets/guide/cover.webp" width="480" height="600" alt="Cover of Xander's GTM Guide">
